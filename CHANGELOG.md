@@ -2,6 +2,18 @@
 
 版本变更记录。版本号遵循语义化版本：主版本.次版本.修订号。
 
+## 0.2.0（2026-12-08）
+
+以 `project-conventions`（「为不同类型项目定下必须遵守的铁律」）为核心，重构为面向各类项目的通用项目治理技能组。
+
+- **架构重组（1 入口 + 4 通用治理子技能）**：移除五个学术研究阶段技能（`research-design`、`code-implementation`、`result-verification`、`data-visualization`、`manuscript-writing`）、`docs/workflow.md` 及 R 专用脚本模板（`step_script_template.R`、`fig_script_template.R`）；重组为入口 `yifan-harness-skill` 与四个通用治理子技能 `project-conventions`、`project-init`、`session-handoff`、`asset-retention`。
+- **原型去学术化与通用最小底座**：新建 `project-init` 承接项目判型、分型专属铁律、目录契约与绿地/棕地初始化；原型去学术化改写为 A 数据分析与实证计算、B 仿真与建模实验、C 软件包与工程开发、D 文档与研究写作、E 交互应用与服务，新增「0 通用最小底座」兜底，去掉 R 语言与论文强绑定，并更新语言无关的通用脚手架模板。
+- **萃取通用决策治理与外部专业技能分工**：从旧设计流程中萃取任务分级（快改 / 小改 / 项目）、先听后问与回放确认、执行选择归属与代理决策、探索性试算隔离及无上下文接手者审查，并入 `project-conventions/references/decision-protocol.md`。领域专业执行经轻量「外部专业技能指针表」转交 `hdd`、`data-audit`、`data-retention-marking`、`downstream-sync`、`data-deliver-rule` 等外部技能。
+- **资产归档与清理独立成技能**：新建 `asset-retention`，确立按可再生性处置过时数据的协议：只归档生产配方至根 `deprecated/`；过时数据经全量原料存在性扫描与原配方复跑双锁核验（对接 `data-retention-marking`）并由用户确认后删除；不可再生数据留作准原料请用户酌情处置；过时文档按取代关系删除；临时件用完即删。
+- **会话交接独立成技能**：新建 `session-handoff`（附去学术化 `handoff_template.md`），独立承接开工建档、收口七段快照、引用不复制、敏感信息脱敏、Git 入库与跨会话续接冲突裁决。
+- **安装自检与修复**：`scripts/install.ps1` 新增 `-Check` 只读核对入口与仓库是否一致（一致返回 0，漂移返回 1，仓库入口缺失返回 2，识别未安装、未替换占位符、仓库变动与旧入口残留）；同时将安装后校验的局部变量 `$check` 更名为 `$installedText`，修复与 `[switch]$Check` 参数在 PowerShell 大小写不敏感下的变量碰撞。
+- **仓库纪律**：新增根 `AGENTS.md`，确立版本号变更纪律（未经用户明确要求不动版本号）。
+
 ## 0.1.0（2026-11-18）
 
 yifan-harness-skill 首个版本：学术研究全流程的 harness 技能组。
