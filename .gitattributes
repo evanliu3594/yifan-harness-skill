@@ -2,3 +2,4 @@
 * text=auto
 *.md text
 *.R text
+*.sh text eol=lf

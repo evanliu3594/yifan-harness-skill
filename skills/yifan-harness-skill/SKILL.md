@@ -1,18 +1,19 @@
 ---
 name: yifan-harness-skill
-description: 通用项目治理总入口（单入口调度），以 project-conventions 为核心，为不同类型项目定下必须遵守的铁律，收纳 4 个通用治理子技能（project-conventions / project-init / session-handoff / asset-retention）。Use when 启动或接管任意类型项目、为项目判型并确立必须遵守的铁律、搭建或重构 AGENTS.md 与 README.md 文档分层、核算上下文注入预算、做任务分级与需求确认、编写会话交接或续接上次进度、归档旧脚本与清理过时数据，或点名 yifan-harness-skill / 总入口（旧名 yifan-harness、academic-superpowers / asp 同样触发）。有指令按路由表加载对应治理子技能；无指令先只读体检项目现状再路由。触发词：项目治理、项目铁律、立项、初始化、接管项目、判型、AGENTS、交接、handoff、归档、清理旧数据、总入口。
+description: 通用项目治理总入口（单入口调度），以 project-conventions 为核心，为不同类型项目定下必须遵守的铁律，收纳 5 个通用治理子技能（project-conventions / project-init / session-handoff / asset-retention / downstream-sync）。Use when 启动或接管任意类型项目、为项目判型并确立必须遵守的铁律、搭建或重构 AGENTS.md 与 README.md 文档分层、核算上下文注入预算、做任务分级与需求确认、编写会话交接或续接上次进度、归档旧脚本与清理过时数据、变更后全项目同步清扫，或点名 yifan-harness-skill / 总入口（旧名 yifan-harness、academic-superpowers / asp 同样触发）。有指令按路由表加载对应治理子技能；无指令先只读体检项目现状再路由。触发词：项目治理、项目铁律、立项、初始化、接管项目、判型、AGENTS、交接、handoff、归档、清理旧数据、变更同步、下游同步、总入口。
 ---
 
 # yifan-harness-skill：通用项目治理总入口
 
 ## Overview
 
-本技能是通用项目治理技能组的唯一入口，以 **`project-conventions`（「为不同类型项目定下必须遵守的铁律」）** 为核心，收纳四个互为兄弟目录的治理子技能：
+本技能是通用项目治理技能组的唯一入口，以 **`project-conventions`（「为不同类型项目定下必须遵守的铁律」）** 为核心，收纳五个互为兄弟目录的治理子技能：
 
-- **`project-conventions`**（核心）：跨项目不变铁律、三层文档分层与注入预算、经验晋升、任务分级与需求确认、代理决策、试算隔离、变更必同步、外部专业技能指针。
+- **`project-conventions`**（核心）：跨项目不变铁律、三层文档分层与注入预算、经验晋升、任务分级与需求确认、代理决策、试算隔离、外部专业技能指针。
 - **`project-init`**（判型与初始化）：按交付物判型（0 通用最小底座 / A 数据分析 / B 仿真与建模实验 / C 软件与工程开发 / D 文档与研究写作 / E 交互应用与服务）、套用各型专属铁律与目录契约、空仓库建骨架、已有仓库考古接入与旧 `AGENTS.md`/`CLAUDE.md` 验证继承。
 - **`session-handoff`**（会话交接与续接）：开工建档、收口快照、引用不复制、脱敏与 Git 入库、跨会话续接冲突裁决。
 - **`asset-retention`**（资产归档与清理）：只归档生产配方到根 `deprecated/`、过时数据按可再生性处置、过时文档按取代关系删除、临时件用完即删。
+- **`downstream-sync`**（变更后全项目同步）：五类变更触发、归档边界三问、影响面清单、四类锚点表、同步十步、三通道清扫脚本与逻辑对读。
 
 本入口只做两件事：判定目标治理子技能，按路径读入上下文。不直接替代具体治理执行，也不越界接管领域专业工作（代码开发、数据审计、可视化、写作等交给已安装的外部专业技能）。
 
@@ -25,9 +26,9 @@ description: 通用项目治理总入口（单入口调度），以 project-conv
 1. 事实源：`<GROUP_ROOT>\skills\<name>\SKILL.md`
 2. `<GROUP_ROOT>` 是仓库根（Git 工作树所在目录），其下的 `skills/` 即技能本体目录，全机只此一处。
 
-若上方第 1 条仍显示未替换的组根占位符（尖括号包裹），说明入口尚未安装或来自直接复制：先运行仓库根的 `scripts/install.ps1` 完成安装。若目标路径不存在，立即停下并报告缺失绝对路径，严禁凭记忆编造子技能内容。
+若上方第 1 条仍显示未替换的组根占位符（尖括号包裹），说明入口尚未安装或来自直接复制：先运行仓库根的 `scripts/install.ps1`（Windows）或 `scripts/install.sh`（macOS / Linux）完成安装。若目标路径不存在，立即停下并报告缺失绝对路径，严禁凭记忆编造子技能内容。
 
-四个子技能均在 `<GROUP_ROOT>\skills\` 下互为兄弟目录，不在宿主扫描根内，宿主无法按名字自动调用它们。读入目标子技能后，该技能内部所有相对路径（如 `references/`、`templates/`）均以其自身目录 `<GROUP_ROOT>\skills\<name>\` 为基准解析，不得错挂到本入口目录下。
+五个子技能均在 `<GROUP_ROOT>\skills\` 下互为兄弟目录，不在宿主扫描根内，宿主无法按名字自动调用它们。读入目标子技能后，该技能内部所有相对路径（如 `references/`、`templates/`、`scripts/`）均以其自身目录 `<GROUP_ROOT>\skills\<name>\` 为基准解析，不得错挂到本入口目录下。
 
 扫描根里若出现第二份含子技能本体的目录，属双通道污染，立即清理多余副本。
 
@@ -44,13 +45,14 @@ description: 通用项目治理总入口（单入口调度），以 project-conv
 
 | 用户指令（口语示例） | 路由到 | 说明 |
 |---|---|---|
-| 立项目铁律 / 重构 AGENTS 或 README / 算注入预算 / 经验写哪 / 需求确认与代理决策 / 试算隔离 / 变更同步 | `project-conventions` | 核心铁律与文档治理 |
+| 立项目铁律 / 重构 AGENTS 或 README / 算注入预算 / 经验写哪 / 需求确认与代理决策 / 试算隔离 | `project-conventions` | 核心铁律与文档治理 |
 | 新建项目 / 接管老项目 / 判定项目原型与目录契约 / 建骨架 / 考古纳入 / 迁移旧 CLAUDE.md | `project-init` | 判型、分型铁律与初始化 |
 | 会话开工留痕 / 写收口交接 / 从上次续接 / 迁移旧 HISTORY.md | `session-handoff` | 交接快照与跨会话续接 |
 | 归档旧脚本或配置 / 判断过时数据能不能删 / 清理目录与临时件 | `asset-retention` | 配方归档与可再生清理 |
+| 变更后同步全项目 / 换代清扫 / 锚点更新 / 术语与逻辑一致 / 索引重建 | `downstream-sync` | 变更后十步同步与清扫 |
 | 无具体指令、模糊接管或刚进陌生项目 | 先三问体检（只读），再路由 | 见下节 |
 
-遇到纯领域专业任务（如假设驱动写代码、抽样核验结果、画图、写论文）但被路由到本入口时：先一句话确认项目根是否存在 `AGENTS.md`（缺则提议先走 `project-init`），再按 `project-conventions` 的外部技能指针转交对应专业技能（如 `hdd`、`data-audit`、`data-retention-marking`、`downstream-sync`、`data-deliver-rule` 等），不硬把领域工作留在入口内完成。
+遇到纯领域专业任务（如假设驱动写代码、抽样核验结果、画图、写论文）但被路由到本入口时：先一句话确认项目根是否存在 `AGENTS.md`（缺则提议先走 `project-init`），再按 `project-conventions` 的外部技能指针转交对应专业技能（如 `hdd`、`data-audit`、`data-retention-marking`、`data-deliver-rule` 等），不硬把领域工作留在入口内完成。
 
 ## 无指令：三问体检（只读）
 
@@ -81,5 +83,5 @@ description: 通用项目治理总入口（单入口调度），以 project-conv
 - [ ] 已声明任务级别（快改 / 小改 / 项目，纯咨询或体检可注明）
 - [ ] 用 Read 按真实路径加载目标子技能，未用宿主技能工具按名调用
 - [ ] 体检全程只读，未修改或创建任何文件
-- [ ] 已以目标子技能自身目录为基准解析其 `references/` 与 `templates/`
-- [ ] 目标路径缺失或组根占位符未替换时，给出绝对路径与 `scripts/install.ps1` 安装命令，不编造流程
+- [ ] 已以目标子技能自身目录为基准解析其 `references/`、`templates/` 与 `scripts/`
+- [ ] 目标路径缺失或组根占位符未替换时，给出绝对路径与 `scripts/install.ps1`（或 `scripts/install.sh`）安装命令，不编造流程

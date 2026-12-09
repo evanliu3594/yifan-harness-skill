@@ -2,6 +2,13 @@
 
 版本变更记录。版本号遵循语义化版本：主版本.次版本.修订号。
 
+## 0.2.1（2026-12-09）
+
+- **收编 `downstream-sync` 为第五个治理子技能**：新增 `skills/downstream-sync/`（`SKILL.md`、`references/sync-templates.md` 及两套只读清扫脚本 `scripts/scan-generations.ps1`、`scripts/scan-stale.ps1`），完整覆盖四类不一致诊断、五类变更触发、归档边界三问、影响面清单、四类锚点表、同步十步、三通道清扫与逻辑对读。
+- **去领域化与组内口径对齐**：移除原技能中的特定科研项目专有案例，将其旧代数据处置口径与 `asset-retention` 统一（`deprecated/` 只收生产配方，不收数据）；清扫脚本补齐 UTF-8 读写编码与绝对/相对输出路径兼容，并保留 UTF-8 BOM 以适配 Windows PowerShell 5.1。
+- **下游全仓同步**：更新单入口 `yifan-harness-skill/SKILL.md`、`references/routing.md`、`project-conventions/SKILL.md`、`asset-retention/SKILL.md` 与 `README.md`（升级为 1 入口 + 5 治理子技能，将 `downstream-sync` 从外部技能指针表转正为组内子技能）。
+- **新增 macOS / Linux 安装脚本**：新增 `scripts/install.sh`（兼容 macOS 默认 Bash 3.2，支持 `--check`、`--target-dir`、`--uninstall`，自动将入口路径转为 POSIX `/` 分隔符），并在 `.gitattributes` 锁定 `*.sh` 为 LF 行尾。
+
 ## 0.2.0（2026-12-08）
 
 以 `project-conventions`（「为不同类型项目定下必须遵守的铁律」）为核心，重构为面向各类项目的通用项目治理技能组。

@@ -1,10 +1,10 @@
 # 路由细则与体检边界（yifan-harness-skill 深化材料）
 
-按需加载。`SKILL.md` 是路由速查表，本文补充四子技能协作关系、任务分级速查、体检边界处置、宿主差异与外部专业技能分工。
+按需加载。`SKILL.md` 是路由速查表，本文补充五子技能协作关系、任务分级速查、体检边界处置、宿主差异与外部专业技能分工。
 
-## 1. 四子技能协作图
+## 1. 五子技能协作图
 
-本技能组围绕 `project-conventions` 展开，四项治理职责清晰切分、互不重叠：
+本技能组围绕 `project-conventions` 展开，五项治理职责清晰切分、互不重叠：
 
 ```text
                 yifan-harness-skill（单入口调度 + 只读体检）
@@ -14,16 +14,17 @@
   project-init             project-conventions          session-handoff
   判型与分型铁律             核心铁律与文档架构            会话交接与续接
   绿地骨架 / 棕地考古         注入预算 / 记忆晋升          开工建档 / 收口快照
-  旧 AGENTS·CLAUDE 继承      分级确认 / 变更同步          脱敏 / Git 入库
+  旧 AGENTS·CLAUDE 继承      分级确认 / 变更原则          脱敏 / Git 入库
                                     │
-                                    ▼
-                             asset-retention
-                             配方归档 (deprecated/)
-                             可再生数据双锁清理
-                             过时文档取代 / 临时件清理
+                       ┌────────────┴────────────┐
+                       ▼                         ▼
+                asset-retention           downstream-sync
+                配方归档 (deprecated/)     变更后十步全项目同步
+                可再生数据双锁清理          四类锚点 / 三通道清扫
+                过时文档取代 / 临时件清理   逻辑对读 / 索引重建
 ```
 
-日常调用顺序通常是：首次接入走 `project-init` → 规则与决策走 `project-conventions` → 每次会话收口走 `session-handoff` → 废弃旧脚本或清理旧数据时走 `asset-retention`。
+日常调用顺序通常是：首次接入走 `project-init` → 规则与决策走 `project-conventions` → 发生变更走 `downstream-sync` → 废弃旧脚本或清理旧数据走 `asset-retention` → 每次会话收口走 `session-handoff`。
 
 ## 2. 任务分级速查
 
@@ -53,16 +54,15 @@
 ## 4. 宿主差异与安装核对
 
 - **支持宿主**：面向把 `~/.agents/skills` 作为用户级技能扫描根的宿主（如 DeepSeek Harness、Qoder、Antigravity 等），统一经 `~/.agents/skills/yifan-harness-skill/` 单入口进入。
-- **安装与自检**：改完仓库入口后，运行仓库根的 `scripts/install.ps1` 刷新入口副本，再跑 `scripts/install.ps1 -Check` 核对退出码为 0。
+- **安装与自检**：改完仓库入口后，在 Windows 运行 `scripts/install.ps1` 与 `scripts/install.ps1 -Check`，或在 macOS / Linux 运行 `bash ./scripts/install.sh` 与 `bash ./scripts/install.sh --check`，确认退出码为 0。
 - **缺失降级**：若被路由的子技能路径不存在或仍显示字面 `<GROUP_ROOT>`，先提示用户执行安装脚本，不凭记忆复述或编造子技能细则。
 
 ## 5. 触发分工与外部技能边界
 
-- **组内单通道**：四个子技能本体留在仓库 `skills/` 下，不放进宿主扫描根，杜绝入口与子技能双通道冲突。进入某个子技能后，若需衔接另一个治理子技能，按同一加载协议直接读取兄弟目录即可，无需折返入口。
+- **组内单通道**：五个子技能本体留在仓库 `skills/` 下，不放进宿主扫描根，杜绝入口与子技能双通道冲突。进入某个子技能后，若需衔接另一个治理子技能，按同一加载协议直接读取兄弟目录即可，无需折返入口。
 - **外部专业技能**：本技能组不重复规定代码开发、数值审计、可视化美学、论文写作或交付字段规范。遇到以下领域任务，在遵守本项目 `AGENTS.md` 铁律前提下按需调用对应外部技能：
   - 开发与调试验证 → `hdd`
   - 计算结果抽样复算 → `data-audit`
   - 批量可再生数据双锁清单 → `data-retention-marking`
-  - 变更后全项目同步清扫 → `downstream-sync`
   - 对外数据交付命名与字典 → `data-deliver-rule`
   - 领域研究、文献、可视化与写作 → 对应已安装专业技能组
